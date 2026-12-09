@@ -1,0 +1,821 @@
+[
+ {
+  "id": "TC-01",
+  "fr": "FR-02",
+  "judul": "Menu dan harga tampil tanpa login",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-02",
+  "fr": "FR-02",
+  "judul": "Menu dikelompokkan per kategori: 4 kategori dan 13 menu contoh tampil",
+  "status": "LULUS",
+  "ket": "13"
+ },
+ {
+  "id": "TC-03",
+  "fr": "FR-03",
+  "judul": "Parameter meja berisi skrip tidak dieksekusi (XSS)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-04",
+  "fr": "FR-03",
+  "judul": "Lanjut tanpa memilih menu ditolak",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/menu"
+ },
+ {
+  "id": "TC-05",
+  "fr": "FR-03, FR-05, FR-20",
+  "judul": "Pesanan mandiri QRIS dine-in dibuat, kode A###-XXX, halaman bayar QRIS tampil",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/bayar/A001-8UL"
+ },
+ {
+  "id": "TC-06",
+  "fr": "FR-20",
+  "judul": "QR dan penghitung mundur 5 menit tampil",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-07",
+  "fr": "FR-04",
+  "judul": "Status menunggu pembayaran bisa dicek dengan kode",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-08",
+  "fr": "FR-21",
+  "judul": "Simulasi pembayaran QRIS berhasil → halaman Pembayaran berhasil",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-09",
+  "fr": "FR-21, FR-04",
+  "judul": "Setelah lunas pesanan masuk antrean",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-10",
+  "fr": "FR-21, NFR-08",
+  "judul": "Notifikasi dengan tanda tangan palsu ditolak (401)",
+  "status": "LULUS",
+  "ket": "401"
+ },
+ {
+  "id": "TC-11",
+  "fr": "FR-21",
+  "judul": "Notifikasi sah untuk transaksi tak dikenal ditolak (404)",
+  "status": "LULUS",
+  "ket": "404"
+ },
+ {
+  "id": "TC-12",
+  "fr": "FR-21, NFR-08",
+  "judul": "Jumlah notifikasi tidak sama dengan tagihan ditolak (409), pesanan tetap menunggu pembayaran",
+  "status": "LULUS",
+  "ket": "409"
+ },
+ {
+  "id": "TC-13",
+  "fr": "NFR-08",
+  "judul": "Notifikasi sah diproses sekali; kiriman ulang aman (tetap 1 pembayaran lunas)",
+  "status": "LULUS",
+  "ket": "200/200/1"
+ },
+ {
+  "id": "TC-14",
+  "fr": "FR-20",
+  "judul": "QRIS lewat 5 menit → Waktu pembayaran habis, pesanan dibatalkan otomatis",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-15",
+  "fr": "FR-20, NFR-08",
+  "judul": "Notifikasi terlambat untuk pesanan kedaluwarsa tidak mengaktifkan pesanan",
+  "status": "LULUS",
+  "ket": "409"
+ },
+ {
+  "id": "TC-16",
+  "fr": "FR-20",
+  "judul": "Pesanan mandiri tunai → halaman \"Pesanan diterima\", menunggu bayar di kasir",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-17",
+  "fr": "FR-04",
+  "judul": "Pesanan tunai belum dibayar belum masuk antrean (status Menunggu pembayaran)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-18",
+  "fr": "FR-03, FR-06",
+  "judul": "Dine-in tanpa nomor meja ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-19",
+  "fr": "FR-03",
+  "judul": "Pelanggan tidak bisa memilih jenis delivery",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-20",
+  "fr": "FR-20",
+  "judul": "Metode selain QRIS/tunai ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-21",
+  "fr": "FR-03",
+  "judul": "Jumlah negatif ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-22",
+  "fr": "FR-03",
+  "judul": "Jumlah di atas 99 ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-23",
+  "fr": "FR-03",
+  "judul": "Menu yang tidak ada ditolak",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/pesan"
+ },
+ {
+  "id": "TC-24",
+  "fr": "NFR-03",
+  "judul": "Pelanggan lain tidak bisa membuka halaman pembayaran pesanan orang lain",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/status"
+ },
+ {
+  "id": "TC-25",
+  "fr": "FR-04",
+  "judul": "Cek status dengan kode benar dari perangkat lain berhasil",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-26",
+  "fr": "FR-04",
+  "judul": "Kode tidak ditemukan menampilkan pesan galat",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-27",
+  "fr": "NFR-02",
+  "judul": "Kode berisi SQL injection ditangani (tidak error 500)",
+  "status": "LULUS",
+  "ket": "200"
+ },
+ {
+  "id": "TC-28",
+  "fr": "FR-01",
+  "judul": "Login dengan kata sandi salah ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-29",
+  "fr": "FR-01",
+  "judul": "Login waiter berhasil → Catat Pesanan",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/waiter/pesanan/baru"
+ },
+ {
+  "id": "TC-30",
+  "fr": "NFR-03",
+  "judul": "Waiter membuka /owner → 403",
+  "status": "LULUS",
+  "ket": "403"
+ },
+ {
+  "id": "TC-31",
+  "fr": "NFR-03",
+  "judul": "Waiter ditolak (403) di menu, stok, pengeluaran, laporan, akun",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-32",
+  "fr": "NFR-03",
+  "judul": "Tanpa login membuka halaman owner → diarahkan ke login",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/login"
+ },
+ {
+  "id": "TC-33",
+  "fr": "NFR-03",
+  "judul": "POST tanpa token CSRF ditolak",
+  "status": "LULUS",
+  "ket": "403"
+ },
+ {
+  "id": "TC-34",
+  "fr": "FR-10",
+  "judul": "Owner melihat daftar menu dan kategori",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-35",
+  "fr": "FR-10",
+  "judul": "Tambah kategori",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-36",
+  "fr": "FR-10",
+  "judul": "Kategori kembar (huruf besar/kecil beda) ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-37",
+  "fr": "FR-10",
+  "judul": "Nama kategori kosong ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-38",
+  "fr": "FR-10",
+  "judul": "Tambah menu",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-39",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: harga nol",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-40",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: harga negatif",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-41",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: harga huruf",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-42",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: nama kosong",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-43",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: nama kembar",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-44",
+  "fr": "FR-10",
+  "judul": "Tambah menu ditolak: kategori tidak dipilih",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-45",
+  "fr": "FR-10",
+  "judul": "Ubah harga menu",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-46",
+  "fr": "FR-10, FR-02",
+  "judul": "Menu ditandai tidak tersedia → hilang dari halaman pelanggan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-47",
+  "fr": "FR-10, FR-02",
+  "judul": "Menu ditandai tersedia lagi → tampil dengan harga baru",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-48",
+  "fr": "FR-10",
+  "judul": "Kategori berisi menu tidak bisa dihapus",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-49",
+  "fr": "FR-10",
+  "judul": "Menu yang sudah pernah dipesan tidak bisa dihapus",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-50",
+  "fr": "FR-10",
+  "judul": "Menu belum pernah dipesan bisa dihapus",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-51",
+  "fr": "FR-10",
+  "judul": "Kategori kosong bisa dihapus",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-52",
+  "fr": "FR-14, FR-15",
+  "judul": "Daftar stok menandai Habis dan Hampir habis",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-53",
+  "fr": "FR-15",
+  "judul": "Dashboard menampilkan stok perlu perhatian",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-54",
+  "fr": "FR-14",
+  "judul": "Tambah bahan baku",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-55",
+  "fr": "FR-14",
+  "judul": "Tambah bahan ditolak: stok negatif",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-56",
+  "fr": "FR-14",
+  "judul": "Tambah bahan ditolak: stok huruf",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-57",
+  "fr": "FR-14",
+  "judul": "Tambah bahan ditolak: nama kosong",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-58",
+  "fr": "FR-14",
+  "judul": "Tambah bahan ditolak: nama kembar",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-59",
+  "fr": "FR-14, FR-15",
+  "judul": "Ubah stok di bawah batas → status Hampir habis",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-60",
+  "fr": "FR-14",
+  "judul": "Ubah stok negatif ditolak, stok tidak berubah",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-61",
+  "fr": "FR-16",
+  "judul": "Catat pengeluaran operasional",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-62",
+  "fr": "FR-16, FR-14",
+  "judul": "Pembelian bahan baku menambah stok (300 + 700 = 1000)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-63",
+  "fr": "FR-16",
+  "judul": "Pembelian bahan tercatat pada pembelian_bahan dan pengeluaran",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-64",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: nominal nol",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-65",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: nominal negatif",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-66",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: tanggal masa depan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-67",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: tanggal ngawur",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-68",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: operasional tanpa keterangan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-69",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: bahan baku tanpa bahan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-70",
+  "fr": "FR-16",
+  "judul": "Pengeluaran ditolak: jumlah beli nol",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-71",
+  "fr": "FR-20, FR-11",
+  "judul": "Pesanan tunai pelanggan muncul di daftar owner",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-72",
+  "fr": "FR-20",
+  "judul": "Form pembayaran pesanan mandiri hanya menawarkan Tunai",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-73",
+  "fr": "FR-12",
+  "judul": "Uang diterima kurang dari tagihan ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-74",
+  "fr": "FR-11, FR-12",
+  "judul": "Tunai Rp50.000 untuk tagihan Rp30.000 → lunas, kembalian Rp20.000",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-75",
+  "fr": "FR-20",
+  "judul": "Setelah tunai dicatat, pesanan mandiri masuk antrean (status menunggu)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-76",
+  "fr": "FR-11",
+  "judul": "Pesanan tidak bisa dibayar dua kali",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-77",
+  "fr": "FR-20",
+  "judul": "Pesanan mandiri yang sudah dibatalkan tidak bisa dibayar tunai",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-78",
+  "fr": "FR-05",
+  "judul": "Waiter mencatat pesanan dine-in; total Rp58.000",
+  "status": "LULUS",
+  "ket": "A005-4AW"
+ },
+ {
+  "id": "TC-79",
+  "fr": "FR-06",
+  "judul": "Dine-in tanpa meja ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-80",
+  "fr": "FR-06",
+  "judul": "Delivery tanpa platform ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-81",
+  "fr": "FR-05",
+  "judul": "Pesanan tanpa item ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-82",
+  "fr": "FR-07",
+  "judul": "Form ubah pesanan terisi data pesanan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-83",
+  "fr": "FR-07",
+  "judul": "Ubah pesanan: meja 6, Jumo Thai Tea ×3 → total Rp54.000",
+  "status": "LULUS",
+  "ket": "54000/6"
+ },
+ {
+  "id": "TC-84",
+  "fr": "FR-07",
+  "judul": "Waiter tidak dapat mengubah pesanan mandiri pelanggan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-85",
+  "fr": "FR-07",
+  "judul": "Waiter tidak dapat membatalkan pesanan mandiri",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-86",
+  "fr": "FR-07",
+  "judul": "Waiter membatalkan pesanan yang masih menunggu",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-87",
+  "fr": "FR-07",
+  "judul": "Pesanan yang sudah dibatalkan tidak bisa diubah",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-88",
+  "fr": "FR-08",
+  "judul": "Antrean barista: berisi pesanan waiter dan pesanan mandiri yang sudah lunas; yang dibatalkan/belum dibayar tidak muncul",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-89",
+  "fr": "FR-09",
+  "judul": "Loncat status menunggu → selesai ditolak",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-90",
+  "fr": "FR-09",
+  "judul": "Alur menunggu → diproses → selesai",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-91",
+  "fr": "FR-04",
+  "judul": "Status pelanggan ikut berubah menjadi Selesai",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-92",
+  "fr": "FR-09",
+  "judul": "Pesanan selesai tidak bisa dimundurkan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-93",
+  "fr": "NFR-03",
+  "judul": "Barista membuka /owner → 403",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-94",
+  "fr": "FR-17, FR-18",
+  "judul": "Laporan harian: pemasukan sama dengan jumlah pembayaran lunas hari ini",
+  "status": "LULUS",
+  "ket": "108000 vs 108000"
+ },
+ {
+  "id": "TC-95",
+  "fr": "FR-18",
+  "judul": "Laporan harian: pengeluaran sama dengan pengeluaran hari ini",
+  "status": "LULUS",
+  "ket": "320000"
+ },
+ {
+  "id": "TC-96",
+  "fr": "FR-18",
+  "judul": "Keuntungan = pemasukan − pengeluaran",
+  "status": "LULUS",
+  "ket": "-212000"
+ },
+ {
+  "id": "TC-97",
+  "fr": "FR-17",
+  "judul": "Menu terlaris urut dari terbanyak terjual",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-98",
+  "fr": "FR-17",
+  "judul": "Pesanan dibatalkan/kedaluwarsa tidak dihitung dalam pemasukan",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-99",
+  "fr": "FR-17",
+  "judul": "Laporan bulanan tampil dengan grafik per hari",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-100",
+  "fr": "FR-17",
+  "judul": "Periode tidak valid kembali ke hari ini (tidak error)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-101",
+  "fr": "FR-17",
+  "judul": "Unduh laporan CSV",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-102",
+  "fr": "FR-17",
+  "judul": "Periode tanpa data → tampil Rp0 dan pesan kosong",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-103",
+  "fr": "FR-19",
+  "judul": "Daftar akun tampil",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-104",
+  "fr": "FR-19",
+  "judul": "Buat akun waiter baru",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-105",
+  "fr": "FR-19",
+  "judul": "Akun baru bisa login",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/waiter/pesanan/baru"
+ },
+ {
+  "id": "TC-106",
+  "fr": "FR-19",
+  "judul": "Buat akun ditolak: username kembar",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-107",
+  "fr": "FR-19",
+  "judul": "Buat akun ditolak: sandi pendek",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-108",
+  "fr": "FR-19",
+  "judul": "Buat akun ditolak: sandi tanpa angka",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-109",
+  "fr": "FR-19",
+  "judul": "Buat akun ditolak: peran owner",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-110",
+  "fr": "FR-19",
+  "judul": "Buat akun ditolak: username berspasi",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-111",
+  "fr": "FR-19, FR-01",
+  "judul": "Akun dinonaktifkan: sesi yang sedang login langsung ditolak",
+  "status": "LULUS",
+  "ket": "http://localhost:8080/login"
+ },
+ {
+  "id": "TC-112",
+  "fr": "FR-19",
+  "judul": "Akun nonaktif tidak bisa login",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-113",
+  "fr": "FR-19",
+  "judul": "Atur ulang kata sandi: sandi lama gagal, sandi baru berhasil",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-114",
+  "fr": "FR-19",
+  "judul": "Owner tidak bisa menonaktifkan akun owner",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-115",
+  "fr": "NFR-02",
+  "judul": "Input berisi <script> ditampilkan sebagai teks (tidak dieksekusi)",
+  "status": "LULUS",
+  "ket": ""
+ },
+ {
+  "id": "TC-116",
+  "fr": "NFR-03",
+  "judul": "Rute yang tidak terdaftar → 404",
+  "status": "LULUS",
+  "ket": "404"
+ },
+ {
+  "id": "TC-117",
+  "fr": "NFR-02",
+  "judul": "Kata sandi tersimpan sebagai hash bcrypt, bukan teks asli",
+  "status": "LULUS",
+  "ket": ""
+ }
+]
