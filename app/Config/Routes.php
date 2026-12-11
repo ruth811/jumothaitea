@@ -62,6 +62,7 @@ $routes->group('owner', ['filter' => 'peran:owner'], static function ($routes) {
     $routes->post('menu/(:num)/hapus', 'Owner\MenuController::hapus/$1');
     $routes->get('menu/(:num)/resep', 'Owner\MenuController::resep/$1');           // revisi: resep menu
     $routes->post('menu/(:num)/resep', 'Owner\MenuController::simpanResep/$1');
+    $routes->post('menu/kemasan-pesanan', 'Owner\MenuController::simpanKemasanPesanan'); // kantong plastik per pesanan bawa pulang
     $routes->post('kategori', 'Owner\MenuController::simpanKategori');
     $routes->post('kategori/(:num)/ubah', 'Owner\MenuController::ubahKategori/$1');
     $routes->post('kategori/(:num)/hapus', 'Owner\MenuController::hapusKategori/$1');
@@ -79,6 +80,7 @@ $routes->group('owner', ['filter' => 'peran:owner'], static function ($routes) {
     $routes->post('pengeluaran', 'Owner\PengeluaranController::simpan');
     $routes->get('laporan', 'Owner\LaporanController::index');
     $routes->get('laporan/unduh', 'Owner\LaporanController::unduh');
+    $routes->get('laporan/unduh-excel', 'Owner\LaporanController::unduhExcel'); // laporan Excel rapi (.xlsx)
 
     // Akun staf (FR-19, UC20, S-17, S-18)
     $routes->get('akun', 'Owner\AkunController::index');

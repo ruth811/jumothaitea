@@ -98,7 +98,15 @@ CREATE TABLE resep_menu (
   id_menu  INT NOT NULL REFERENCES menu (id_menu) ON DELETE CASCADE,
   id_bahan INT NOT NULL REFERENCES bahan_baku (id_bahan),
   takaran  NUMERIC(10,3) NOT NULL CHECK (takaran > 0),
+  untuk_bawa BOOLEAN NOT NULL DEFAULT FALSE, -- TRUE = kemasan (cup, tutup, pipet, box): hanya dipakai pesanan takeaway dan delivery
   CONSTRAINT uq_resep_menu_bahan UNIQUE (id_menu, id_bahan)
+);
+
+-- Kemasan per PESANAN bawa pulang (mis. 1 kantong plastik untuk setiap pesanan takeaway/delivery, berapa pun itemnya).
+CREATE TABLE kemasan_pesanan (
+  id_kemasan_pesanan SERIAL PRIMARY KEY,
+  id_bahan INT NOT NULL UNIQUE REFERENCES bahan_baku (id_bahan),
+  jumlah   NUMERIC(10,3) NOT NULL CHECK (jumlah > 0)
 );
 
 -- Riwayat perubahan stok. jumlah positif = stok bertambah, negatif = berkurang.

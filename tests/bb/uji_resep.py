@@ -1,4 +1,4 @@
-"""Uji resep dan stok otomatis (FR-22): 18 skenario, 26 pemeriksaan, memakai Playwright.
+"""Uji resep dan stok otomatis (FR-22): 24 skenario, 36 pemeriksaan (T19–T23: kemasan bawa pulang, T24: unduh Excel), memakai Playwright.
 Syarat: database BARU (migrate + DataContohSeeder) yang namanya tertulis di .env, aplikasi berjalan di localhost:8080,
 pip install playwright  lalu  playwright install chromium  (atau Google Chrome terpasang).
 Jalankan dari folder proyek:  py tests\\bb\\uji_resep.py
@@ -72,7 +72,6 @@ with sync_playwright() as p:
     o.goto(B+'/owner/stok'); cek('T10 halaman stok menandai Mie kuning Habis','Mie kuning' in o.inner_text('.main') and 'Habis' in o.inner_text('.main'),True)
     # 11 menu tanpa resep tidak mengubah stok
     o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click()
-    o.wait_for_selector('.hapus-baris')
     for _ in range(6): 
         if o.locator('.hapus-baris').count()>1: o.locator('.hapus-baris').first.click()
     o.locator('.hapus-baris').first.click(); klik(o,'Simpan resep'); print('  flash:',o.inner_text('.alert')[:90])
@@ -81,7 +80,7 @@ with sync_playwright() as p:
     o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click()
     o.select_option('select[name="id_bahan[]"]',label='Pisang (kg)'); o.fill('input[name="takaran[]"]','0.25'); klik(o,'+ Tambah bahan')
     o.locator('select[name="id_bahan[]"]').nth(1).select_option(label='Cokelat (kg)'); o.locator('input[name="takaran[]"]').nth(1).fill('0.05'); klik(o,'Simpan resep'); print('  flash:',o.inner_text('.alert')[:100])
-    cek('T12 resep tersimpan di database',sql("select string_agg(b.nama_bahan||'='||r.takaran,',' order by b.nama_bahan) from resep_menu r join bahan_baku b using(id_bahan) join menu m using(id_menu) where m.nama_menu='Pisang Coklat'"),'Cokelat=0.050,Pisang=0.250')
+    cek('T12 resep tersimpan di database',sql("select string_agg(b.nama_bahan||'='||r.takaran,',' order by b.nama_bahan) from resep_menu r join bahan_baku b using(id_bahan) join menu m using(id_menu) where m.nama_menu='Pisang Coklat' and not r.untuk_bawa"),'Cokelat=0.050,Pisang=0.250')
     # 13 validasi: bahan ganda
     o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click(); klik(o,'+ Tambah bahan')
     o.locator('select[name="id_bahan[]"]').nth(2).select_option(label='Pisang (kg)'); o.locator('input[name="takaran[]"]').nth(2).fill('1'); klik(o,'Simpan resep'); cek('T13 bahan ganda ditolak','tidak boleh dipilih dua kali' in o.inner_text('body'),True)
@@ -96,4 +95,30 @@ with sync_playwright() as p:
     o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click(); o.screenshot(path='/tmp/resep.png',full_page=True)
     # 18 akses: barista ke halaman resep ditolak
     cek('T18 barista ditolak (403)',b.goto(B+'/owner/menu/1/resep').status,403)
+    # 19 kemasan: dine-in tidak memotong kemasan, takeaway memotong cup + tutup + pipet (Caffe Latte = minuman panas)
+    K=('Cup kertas panas 8 oz','Tutup cup panas','Pipet kecil','Kopi bubuk')
+    k0=stok(*K); w.goto(B+'/waiter/pesanan/baru'); w.fill('#nomor_meja','6'); qty(w,'Caffe Latte',2); klik(w,'Kirim ke barista'); k1=stok(*K)
+    cek('T19 dine-in: kemasan tetap',(k1['Cup kertas panas 8 oz'],k1['Pipet kecil']),(k0['Cup kertas panas 8 oz'],k0['Pipet kecil'])); cek('T19 dine-in: kopi tetap berkurang 0,036',round(k0['Kopi bubuk']-k1['Kopi bubuk'],3),0.036)
+    w.goto(B+'/waiter/pesanan/baru'); w.check('input[name=jenis_pesanan][value=takeaway]',force=True); qty(w,'Caffe Latte',2); klik(w,'Kirim ke barista'); k2=stok(*K)
+    cek('T20 takeaway 2 porsi: cup, tutup, pipet masing-masing -2',[round(k1[x]-k2[x],3) for x in K[:3]],[2.0,2.0,2.0])
+    # 21 ubah jenis takeaway -> dine-in: kemasan dikembalikan
+    w.goto(B+'/waiter/pesanan/'+sql("select max(id_pesanan) from pesanan where jenis_pesanan='takeaway'")+'/ubah'); w.check('input[name=jenis_pesanan][value=dine-in]',force=True); w.fill('#nomor_meja','7'); klik(w,'Simpan perubahan'); k3=stok(*K)
+    cek('T21 ubah ke dine-in: kemasan kembali',[k3[x] for x in K[:3]],[k1[x] for x in K[:3]])
+    # 22 atur kemasan lewat UI dan validasi bentrok dengan bahan resep
+    o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click()
+    o.locator('select[name="kemasan_id[]"]').first.select_option(label='Box makanan (pcs)'); o.locator('input[name="kemasan_takaran[]"]').first.fill('1'); klik(o,'Simpan resep')
+    cek('T22 kemasan tersimpan sebagai untuk_bawa',sql("select string_agg(b.nama_bahan,',') from resep_menu r join bahan_baku b using(id_bahan) join menu m using(id_menu) where m.nama_menu='Pisang Coklat' and r.untuk_bawa"),'Box makanan')
+    o.goto(B+'/owner/menu'); o.locator('.tr',has_text='Pisang Coklat').get_by_role('link',name='Atur resep').click()
+    o.locator('select[name="kemasan_id[]"]').first.select_option(label='Pisang (kg)'); klik(o,'Simpan resep')
+    cek('T22 bahan yang sama di resep dan kemasan ditolak','tidak boleh ada di bahan resep dan di kemasan' in o.inner_text('body'),True)
+    # 23 kantong plastik per PESANAN: takeaway 3 menu (5 porsi) tetap 1 kantong; dine-in 0
+    kp0=stok('Kantong plastik')['Kantong plastik']
+    w.goto(B+'/waiter/pesanan/baru'); w.check('input[name=jenis_pesanan][value=takeaway]',force=True); qty(w,'Caffe Latte',2); qty(w,'Jumo Thai Tea',2); qty(w,'Kentang Goreng',1); klik(w,'Kirim ke barista')
+    kp1=stok('Kantong plastik')['Kantong plastik']; cek('T23 takeaway 5 porsi: kantong plastik -1',round(kp0-kp1,3),1.0)
+    w.goto(B+'/waiter/pesanan/baru'); w.fill('#nomor_meja','8'); qty(w,'Caffe Latte',1); klik(w,'Kirim ke barista'); cek('T23 dine-in: kantong plastik tetap',stok('Kantong plastik')['Kantong plastik'],kp1)
+    o.goto(B+'/owner/menu?tab=kemasan'); cek('T23 tab Kemasan bawa pulang menampilkan kantong plastik','Kantong plastik' in o.inner_text('.main'),True)
+    # 24 unduh laporan Excel (.xlsx) berisi lembar Transaksi
+    import io, zipfile
+    r=o.request.get(B+'/owner/laporan/unduh-excel?jenis=harian'); z=zipfile.ZipFile(io.BytesIO(r.body()))
+    cek('T24 unduh Excel: berkas xlsx dengan 7 lembar termasuk Transaksi',(r.status,'spreadsheetml' in r.headers.get('content-type',''),'name="Transaksi"' in z.read('xl/workbook.xml').decode(),len([n for n in z.namelist() if n.startswith('xl/worksheets/')])),(200,True,True,7))
 print('LULUS',ok[0],'GAGAL',ok[1])

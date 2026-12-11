@@ -7,6 +7,9 @@ namespace App\Services;
  *
  * Pengurangan otomatis dari pesanan memakai resep menu (tabel resep_menu):
  * kebutuhan bahan = jumlah porsi x takaran per porsi.
+ * Baris resep kemasan (untuk_bawa = TRUE: cup, tutup, pipet, box, sendok) hanya dihitung untuk pesanan
+ * takeaway dan delivery. Kemasan per pesanan (tabel kemasan_pesanan, mis. 1 kantong plastik) dihitung sekali
+ * per pesanan takeaway/delivery, berapa pun jumlah itemnya. Bila jenis pesanan diubah (mis. dine-in menjadi takeaway), selisih kemasannya ikut disesuaikan.
  * Bila stok tidak cukup, pesanan tetap diterima dan stok dapat menjadi nol atau minus (peringatan di halaman stok owner).
  */
 class StokService
@@ -48,9 +51,19 @@ class StokService
     {
         $butuh = [];
         if ($dipakai) {
-            $baris = $db->query('SELECT r.id_bahan, SUM(r.takaran * d.jumlah) AS butuh
-                FROM detail_pesanan d JOIN resep_menu r ON r.id_menu = d.id_menu
-                WHERE d.id_pesanan = ? GROUP BY r.id_bahan', [$idPesanan])->getResultArray();
+            // Resep per porsi + kemasan per pesanan (kantong plastik: sekali per pesanan bawa pulang).
+            $baris = $db->query("SELECT id_bahan, SUM(butuh) AS butuh FROM (
+                    SELECT r.id_bahan, r.takaran * d.jumlah AS butuh
+                    FROM detail_pesanan d
+                    JOIN resep_menu r ON r.id_menu = d.id_menu
+                    JOIN pesanan p ON p.id_pesanan = d.id_pesanan
+                    WHERE d.id_pesanan = ? AND (r.untuk_bawa = FALSE OR p.jenis_pesanan IN ('takeaway', 'delivery'))
+                    UNION ALL
+                    SELECT k.id_bahan, k.jumlah
+                    FROM kemasan_pesanan k JOIN pesanan p ON p.id_pesanan = ?
+                    WHERE p.jenis_pesanan IN ('takeaway', 'delivery')
+                      AND EXISTS (SELECT 1 FROM detail_pesanan d WHERE d.id_pesanan = p.id_pesanan)
+                ) x GROUP BY id_bahan", [$idPesanan, $idPesanan])->getResultArray();
             foreach ($baris as $b) {
                 $butuh[(int) $b['id_bahan']] = (int) round((float) $b['butuh'] * 1000);
             }

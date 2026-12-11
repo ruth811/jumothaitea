@@ -16,5 +16,6 @@ class DataContohSeeder extends Seeder
             $this->db->query($sql);
         }
         $this->call('ResepContohSeeder');
+        $this->call('KemasanContohSeeder'); // kemasan takeaway/delivery
     }
 }

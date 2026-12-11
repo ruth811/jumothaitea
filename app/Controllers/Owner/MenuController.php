@@ -17,18 +17,41 @@ class MenuController extends BaseAplikasi
     public function index()
     {
         $db = Database::connect();
-        $tab = $this->request->getGet('tab') === 'kategori' ? 'kategori' : 'menu';
+        $tab = in_array($this->request->getGet('tab'), ['kategori', 'kemasan'], true) ? $this->request->getGet('tab') : 'menu';
         $kategori = $db->query('SELECT k.*, COUNT(m.id_menu) AS jumlah_menu FROM kategori_menu k
             LEFT JOIN menu m ON m.id_kategori = k.id_kategori GROUP BY k.id_kategori ORDER BY k.id_kategori')->getResultArray();
 
         $filter = (int) $this->request->getGet('kategori');
-        $q = $db->table('menu m')->select('m.*, k.nama_kategori, (SELECT COUNT(*) FROM resep_menu r WHERE r.id_menu = m.id_menu) AS jumlah_bahan')->join('kategori_menu k', 'k.id_kategori = m.id_kategori');
+        $q = $db->table('menu m')->select('m.*, k.nama_kategori, (SELECT COUNT(*) FROM resep_menu r WHERE r.id_menu = m.id_menu AND NOT r.untuk_bawa) AS jumlah_bahan, (SELECT COUNT(*) FROM resep_menu r WHERE r.id_menu = m.id_menu AND r.untuk_bawa) AS jumlah_kemasan')->join('kategori_menu k', 'k.id_kategori = m.id_kategori');
         if ($filter > 0) {
             $q->where('m.id_kategori', $filter);
         }
         $menu = $q->orderBy('k.id_kategori')->orderBy('m.nama_menu')->get()->getResultArray();
 
-        return view('owner/menu', compact('tab', 'kategori', 'menu', 'filter'));
+        $data = compact('tab', 'kategori', 'menu', 'filter');
+        if ($tab === 'kemasan') {
+            $data['bahan'] = $db->query("SELECT * FROM bahan_baku ORDER BY satuan <> 'pcs', nama_bahan")->getResultArray();
+            $data['kemasanPesanan'] = $db->query('SELECT k.id_bahan, k.jumlah, b.nama_bahan, b.satuan, b.stok FROM kemasan_pesanan k JOIN bahan_baku b USING (id_bahan) ORDER BY b.nama_bahan')->getResultArray();
+            $data['kemasanMenu'] = $db->query("SELECT m.id_menu, m.nama_menu, STRING_AGG(b.nama_bahan || ' ' || TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM r.takaran::text)), ', ' ORDER BY r.id_resep) AS kemasan
+                FROM menu m LEFT JOIN resep_menu r ON r.id_menu = m.id_menu AND r.untuk_bawa LEFT JOIN bahan_baku b ON b.id_bahan = r.id_bahan
+                GROUP BY m.id_menu, m.nama_menu, m.id_kategori ORDER BY m.id_kategori, m.nama_menu")->getResultArray();
+        }
+
+        return view('owner/menu', $data);
+    }
+
+    /** Kemasan per pesanan bawa pulang (kantong plastik), dari tab "Kemasan bawa pulang" di Kelola menu. */
+    public function simpanKemasanPesanan()
+    {
+        try {
+            $n = (new ResepService())->simpanKemasanPesanan((array) $this->request->getPost('kp_id'), (array) $this->request->getPost('kp_jumlah'));
+        } catch (\DomainException $e) {
+            return redirect()->to('/owner/menu?tab=kemasan')->with('galat', $e->getMessage());
+        }
+
+        return redirect()->to('/owner/menu?tab=kemasan')->with('sukses', $n === 0
+            ? 'Kemasan per pesanan dikosongkan. Pesanan bawa pulang hanya memakai kemasan dari resep tiap menu.'
+            : 'Kemasan per pesanan disimpan (' . $n . ' barang). Berlaku untuk pesanan takeaway/delivery berikutnya.');
     }
 
     public function baru()
@@ -200,9 +223,10 @@ class MenuController extends BaseAplikasi
         }
         $db = Database::connect();
         $bahan = $db->table('bahan_baku')->orderBy('nama_bahan')->get()->getResultArray();
-        $resep = $db->query('SELECT id_bahan, takaran FROM resep_menu WHERE id_menu = ? ORDER BY id_resep', [$id])->getResultArray();
+        $resep = $db->query('SELECT id_bahan, takaran FROM resep_menu WHERE id_menu = ? AND NOT untuk_bawa ORDER BY id_resep', [$id])->getResultArray();
+        $kemasan = $db->query('SELECT id_bahan, takaran FROM resep_menu WHERE id_menu = ? AND untuk_bawa ORDER BY id_resep', [$id])->getResultArray();
 
-        return view('owner/menu_resep', compact('menu', 'bahan', 'resep'));
+        return view('owner/menu_resep', compact('menu', 'bahan', 'resep', 'kemasan'));
     }
 
     public function simpanResep(int $id)
@@ -214,13 +238,19 @@ class MenuController extends BaseAplikasi
         $idBahan = (array) $this->request->getPost('id_bahan');
         $takaran = (array) $this->request->getPost('takaran');
         try {
-            $jumlah = (new ResepService())->simpan($id, $idBahan, $takaran);
+            $jumlah = (new ResepService())->simpan(
+                $id,
+                $idBahan,
+                $takaran,
+                (array) $this->request->getPost('kemasan_id'),
+                (array) $this->request->getPost('kemasan_takaran'),
+            );
         } catch (\DomainException $e) {
             return redirect()->back()->withInput()->with('galat', $e->getMessage());
         }
 
         return redirect()->to('/owner/menu')->with('sukses', $jumlah === 0
             ? 'Resep "' . $menu['nama_menu'] . '" dikosongkan. Menu ini tidak mengurangi stok.'
-            : 'Resep "' . $menu['nama_menu'] . '" disimpan (' . $jumlah . ' bahan). Berlaku untuk pesanan berikutnya.');
+            : 'Resep "' . $menu['nama_menu'] . '" disimpan (' . $jumlah . ' bahan & kemasan). Berlaku untuk pesanan berikutnya.');
     }
 }
